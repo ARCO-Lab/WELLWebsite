@@ -111,7 +111,7 @@ jobs:
       # artifact and cache services), and the npm and PyPI registries for the checks Claude runs. A blocked host
       # fails the step that needed it and is listed in the run's summary; to allow one, add it here in a normal pull
       # request (.github/workflows/README.md, "Daily maintainer", says how).
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a  # v2.22.4
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -189,7 +189,7 @@ jobs:
         id: claude
         continue-on-error: true
         timeout-minutes: 75
-        uses: anthropics/claude-code-action@4fa93a88de49bbef68b10eb15aabedf28ca0e1ed  # v1.0.271
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67  # v1.0.286
         env:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"   # Claude's own credential stays out of the commands it runs
         with:
