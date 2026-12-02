@@ -358,6 +358,26 @@ function well_page_url() {
 }
 
 /**
+ * Cross-domain canonical for republished News posts, in one place.
+ *
+ * A post brought over from another site (e.g. McMaster Daily News) keeps the original article's
+ * address in the `_canonical_url` custom field. Filtering get_canonical_url makes BOTH WordPress's
+ * core rel_canonical link AND wp_get_canonical_url() (which well_page_url() uses for og:url) point
+ * at the original, so rel=canonical and og:url agree and search engines credit the source rather
+ * than this copy. All other posts and pages are unchanged. (No SEO plugin is installed, so nothing
+ * else owns the canonical URL.)
+ */
+add_filter('get_canonical_url', function ($url, $post) {
+    if (is_singular('post')) {
+        $meta = get_post_meta($post->ID, '_canonical_url', true);
+        if (is_string($meta) && trim($meta) !== '') {
+            return esc_url(trim($meta));
+        }
+    }
+    return $url;
+}, 10, 2);
+
+/**
  * Meta description and Open Graph tags (the title, text and picture a shared link shows),
  * printed by wp_head() in header.php.
  */

@@ -16,9 +16,12 @@ get_header();
 // The "Skip to main content" link in header.php jumps to #site-content.
 echo '<main id="site-content">';
 
+// A page built entirely from dynamic/shortcode blocks (e.g. just the hero carousel and news
+// strip) strips to empty text but is NOT empty, so accept it when it has blocks as well as when
+// it has prose. Only a genuinely un-migrated/blank page falls through to the hard-coded sections.
 $front = get_queried_object();
 if ($front instanceof WP_Post && 'page' === $front->post_type
-    && '' !== trim(wp_strip_all_tags($front->post_content))) {
+    && (has_blocks($front->post_content) || '' !== trim(wp_strip_all_tags($front->post_content)))) {
   // Static front page with block content: render it (the loop sets up the post for the_content()).
   while (have_posts()) :
     the_post();

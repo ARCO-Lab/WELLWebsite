@@ -19,7 +19,9 @@ get_header();
 while (have_posts()) :
   the_post();
 
-  if ('' !== trim(wp_strip_all_tags(get_the_content()))) {
+  // A page made only of dynamic/shortcode blocks (e.g. just the dashboard embed) strips to empty
+  // text but still has content, so accept it when it has blocks as well as when it has prose.
+  if (has_blocks($post->post_content) || '' !== trim(wp_strip_all_tags(get_the_content()))) {
     the_content();
   } else {
     // Not migrated yet: render the original embed and section so the page is never blank.

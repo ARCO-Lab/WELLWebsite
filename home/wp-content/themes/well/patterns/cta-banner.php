@@ -4,6 +4,7 @@
  * Slug: well/cta-banner
  * Categories: well
  * Description: A full-width maroon call-to-action banner with a heading, a supporting line and a button.
+ * Viewport Width: 1360
  */
 ?>
 <!-- wp:group {"align":"full","className":"well-cta-banner has-maroon-background-color has-white-color has-text-color has-background","style":{"spacing":{"padding":{"top":"48px","bottom":"48px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1360px"}} -->

@@ -65,13 +65,13 @@
             "background": "#ffffff"
         },
         "typography": {
-            "fontFamily": "Arial, sans-serif",
+            "fontFamily": "var:preset|font-family|body",
             "lineHeight": "1.5"
         },
         "elements": {
             "heading": {
                 "typography": {
-                    "fontFamily": "\"Poppins\", sans-serif",
+                    "fontFamily": "var:preset|font-family|poppins",
                     "fontWeight": "600"
                 },
                 "color": {
