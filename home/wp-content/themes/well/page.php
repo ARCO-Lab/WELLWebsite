@@ -25,7 +25,9 @@ while (have_posts()) :
     // layout (contentSize/wideSize) and useRootPaddingAwareAlignments: normal blocks stay boxed
     // while align:full patterns (e.g. the hero and CTA banners) reach the window edges. A fixed
     // Bootstrap .container would trap those full-width blocks inside it, so block pages use an
-    // is-layout-constrained wrapper instead. If a page has blocks, it has content, so render it.
+    // is-layout-constrained wrapper instead. has-global-padding gives the content its side gutter
+    // from theme.json's root spacing.padding, which align:full blocks then break out of. If a page
+    // has blocks, it has content, so render it.
     if (has_blocks(get_the_content())) {
       ?>
       <div class="entry-content is-layout-constrained has-global-padding">
