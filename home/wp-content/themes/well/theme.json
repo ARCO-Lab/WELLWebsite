@@ -60,18 +60,26 @@
         }
     },
     "styles": {
+        "spacing": {
+            "padding": {
+                "top": "0",
+                "right": "15px",
+                "bottom": "0",
+                "left": "15px"
+            }
+        },
         "color": {
             "text": "#495965",
             "background": "#ffffff"
         },
         "typography": {
-            "fontFamily": "Arial, sans-serif",
+            "fontFamily": "var:preset|font-family|body",
             "lineHeight": "1.5"
         },
         "elements": {
             "heading": {
                 "typography": {
-                    "fontFamily": "\"Poppins\", sans-serif",
+                    "fontFamily": "var:preset|font-family|poppins",
                     "fontWeight": "600"
                 },
                 "color": {

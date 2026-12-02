@@ -4,6 +4,7 @@
  * Slug: well/hero-banner
  * Categories: well
  * Description: Full-width banner with a background photo, a page title and one supporting line, matching the site's page-header banners.
+ * Viewport Width: 1360
  */
 
 $image_url = esc_url( get_template_directory_uri() . '/img/media/hero-installation-1600.webp' );

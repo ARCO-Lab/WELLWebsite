@@ -4,6 +4,7 @@
  * Slug: well/two-column-text-image
  * Categories: well
  * Description: Text on one side and a photo on the other — good for an intro, a feature or a profile section.
+ * Viewport Width: 1360
  */
 
 $image_url = esc_url( get_template_directory_uri() . '/img/media/about-weatherstation-600.webp' );

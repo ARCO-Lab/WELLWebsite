@@ -41,8 +41,10 @@ get_header();
 while (have_posts()) :
   the_post();
 
-  // An empty block-editor paragraph still counts as empty.
-  if ('' !== trim(wp_strip_all_tags(get_the_content()))) {
+  // A page made only of dynamic/shortcode blocks strips to empty text but still has content, so
+  // accept it when it has blocks as well as when it has prose. An empty block-editor paragraph on
+  // its own is not blocks, so a genuinely blank page still falls back below.
+  if (has_blocks($post->post_content) || '' !== trim(wp_strip_all_tags(get_the_content()))) {
     the_content();
   } else {
     // Not migrated yet: render the original hard-coded sections so the page is never blank.

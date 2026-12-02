@@ -4,6 +4,7 @@
  * Slug: well/about-feature
  * Categories: well
  * Description: A banded content section with a heading and paragraphs beside a circular dotted-ring photo, matching the About page's text-and-photo sections.
+ * Viewport Width: 1360
  */
 
 $image = '/wp-content/themes/well/img/media/about-watershed-600.webp';

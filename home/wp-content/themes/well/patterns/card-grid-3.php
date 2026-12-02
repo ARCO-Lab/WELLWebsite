@@ -4,6 +4,7 @@
  * Slug: well/card-grid-3
  * Categories: well
  * Description: A row of three matching cards with a photo, title, description and link, using the site's card styling.
+ * Viewport Width: 1360
  */
 
 $base  = get_template_directory_uri() . '/img/media/';
