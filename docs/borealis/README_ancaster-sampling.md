@@ -65,9 +65,6 @@ copy of record.
 
 There is no site 7. The site names and numbers match the field sheet.
 
-[TODO: add the geospatial coordinates (latitude/longitude) of each sampling site, and set the dataset's geospatial
-metadata in the Borealis Metadata tab (a point per site, or a bounding box covering the watershed).]
-
 ### Parameters and units
 
 | Parameter | Unit | What it is |
@@ -110,7 +107,5 @@ and Eastern Daylight Time in summer. They are recorded as the local wall-clock t
 
 ## Credit and contact
 
-Please cite this dataset if you use it. The suggested citation is shown on the dataset's Borealis page.
-
-[TODO: list the dataset authors and their ORCID iDs, covering sample collection, laboratory analysis, and data
-processing.]
+Please cite this dataset if you use it. The suggested citation, including the dataset's authors, is shown on the
+dataset's Borealis page.
