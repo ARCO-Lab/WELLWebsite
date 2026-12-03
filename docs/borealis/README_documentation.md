@@ -53,6 +53,5 @@ A file that does not pass the checks is not imported, so checking first saves a 
 
 ## Credit and contact
 
-Please cite this dataset if you use it. The suggested citation is shown on the dataset's Borealis page.
-
-[TODO: list the dataset authors and their ORCID iDs for the people who prepared the template and format guide.]
+Please cite this dataset if you use it. The suggested citation, including the dataset's authors, is shown on the
+dataset's Borealis page.
