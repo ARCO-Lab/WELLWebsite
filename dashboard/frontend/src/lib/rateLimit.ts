@@ -71,6 +71,9 @@ const SLOW: Record<string, string[]> = {
   "/api/windrose": ["GET"],
   "/api/data": ["GET"],
   "/api/samples": ["GET"],
+  // The one public, CPU-bound route: it parses up to ~2 MB of CSV per request, so it belongs in the slow
+  // bucket + concurrency cap rather than the 600/min fast bucket, where a flood could pin backend threads.
+  "/api/samples/validate": ["POST"],
   "/api/exports/estimate": ["POST"],
   "/api/exports/sync": ["POST"],
   "/api/exports/jobs": ["POST"],

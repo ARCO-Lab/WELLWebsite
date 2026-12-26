@@ -469,13 +469,47 @@ def _cell_time(value):
     return value.strftime("%H:%M") if isinstance(value, datetime) and value.time() != time(0, 0) else ""
 
 
+# Defence-in-depth caps on the Excel ingest: openpyxl will happily inflate a tiny crafted .xlsx (a zip/
+# decompression "bomb") into gigabytes and exhaust the worker. Only the authenticated weekly Borealis ingest
+# reaches this path (the public /api/samples/validate route checks CSVs with validate_csv() on <= 2 MB and never
+# touches Excel), so this is low-urgency hardening. A real lab workbook is a few hundred KB, so both caps leave
+# generous headroom while still bounding the worst case.
+MAX_EXCEL_BYTES = 10 * 1024 * 1024               # raw .xlsx on disk
+MAX_EXCEL_UNCOMPRESSED_BYTES = 100 * 1024 * 1024  # total uncompressed size of the zip's members
+
+
 def validate_wide_excel(path):
     """Validate an Excel sheet in the older layout (a Date, a Site and an optional Stream column, then one column
     per parameter) by turning each filled cell into a reading and checking it as validate_csv() would."""
     import pandas as pd   # local: the CSV path doesn't need pandas
+    import zipfile         # local, with pandas: only the Excel path inspects the zip for a decompression bomb
     result = Result()
+    # Read the bytes once so the size can be capped before openpyxl parses them; the real import always passes a
+    # path, but bytes are accepted too (as validate_csv() does).
+    if isinstance(path, (bytes, bytearray)):
+        raw = bytes(path)
+    else:
+        with open(path, "rb") as f:
+            raw = f.read()
+    if len(raw) > MAX_EXCEL_BYTES:
+        result.errors.append(Issue(0, "", f"the Excel file is too large to import "
+                                          f"({len(raw) // (1024 * 1024)} MB; the limit is "
+                                          f"{MAX_EXCEL_BYTES // (1024 * 1024)} MB). Export fewer rows or split it."))
+        return result
+    # Reject a file that expands to far more than it should: a few KB that inflate to gigabytes is a zip bomb.
     try:
-        sheets = pd.read_excel(path, engine="openpyxl", dtype=object, sheet_name=None)
+        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+            uncompressed = sum(info.file_size for info in zf.infolist())
+    except zipfile.BadZipFile:
+        result.errors.append(Issue(0, "", "could not read the Excel file: it is not a valid .xlsx (zip) file"))
+        return result
+    if uncompressed > MAX_EXCEL_UNCOMPRESSED_BYTES:
+        result.errors.append(Issue(0, "", f"the Excel file expands to too much data to import "
+                                          f"({uncompressed // (1024 * 1024)} MB uncompressed; the limit is "
+                                          f"{MAX_EXCEL_UNCOMPRESSED_BYTES // (1024 * 1024)} MB)"))
+        return result
+    try:
+        sheets = pd.read_excel(io.BytesIO(raw), engine="openpyxl", dtype=object, sheet_name=None)
     except Exception as e:
         result.errors.append(Issue(0, "", f"could not read the Excel file: {e}"))
         return result
