@@ -59,7 +59,7 @@
 		{
 			name: 'well/team',
 			title: __( 'WELL: Team Grid', 'well' ),
-			description: __( 'The About page "Our Team" cards. Each card is wired to its own contact pop-up in code.', 'well' ),
+			description: __( 'The About page "Our Team" cards, with the "Read Our Publication" band above them. Each card is wired to its own contact pop-up in code.', 'well' ),
 			icon: 'groups'
 		},
 		{
