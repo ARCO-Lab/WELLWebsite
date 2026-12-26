@@ -7,6 +7,14 @@
 // wiring. Editors place or move the whole section with the [well_team] shortcode (see
 // inc/shortcodes.php); the cards themselves are maintained here in code.
 defined( 'ABSPATH' ) || exit; // Only WordPress may load this file; a direct request gets an empty page.
+
+// The "Read Our Publication" band sits at the very foot of the About page, immediately above the team.
+// It is rendered here, from the top of this partial, on purpose: the team grid is the only
+// developer-owned piece rendered on the live About page (as the well/team block, see inc/blocks.php),
+// so including the publication section here places it right before "Our Team" on both the live
+// (block-content) page and the hard-coded fallback (page-about.php) without needing a wp-admin edit to
+// the page's stored content. The two always travel together at the bottom of the page.
+get_template_part( 'sections/publication' );
 ?>
 <section class="dynamic-content people white my-5">
   <div class="container">
