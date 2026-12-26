@@ -747,7 +747,7 @@ be fetched again: LI-COR serves at most one year of history. So the worker backs
   and a failure is reported to Sentry.
 - **What**: `pg_dump -Fc` (PostgreSQL's compressed custom format) of every table the role in `DATABASE_URL` can read
   (`well_app`, which owns every table, so the whole database; see [Database roles](#database-roles)), made with
-  `pg_dump` 13, the server's version (the backend image installs `postgresql-client-13` from the PostgreSQL apt repository). The password reaches `pg_dump` through a
+  `pg_dump` 16, the server's version (the backend image installs `postgresql-client-16` from the PostgreSQL apt repository). The password reaches `pg_dump` through a
   temporary 0600 password file, never its command line.
 - **Where**: `~/WELLWebsite/backups/welldb-YYYYmmdd-HHMM.dump` on the VM (`/app/backups` in the worker; the folder is
   gitignored). The files are readable by root only (the container runs as root, and the job sets `umask 077`), so use
@@ -1005,8 +1005,10 @@ su_psql -d <database> -c "SET password_encryption = 'scram-sha-256'" -c '\passwo
 su_psql -d <database> -c "SET password_encryption = 'scram-sha-256'" -c '\password well_restore'
 ```
 
-PostgreSQL 13 reached its end of life in November 2025 and gets no more fixes, so 13.16 or newer is the minimum for
-now; plan the upgrade to a supported major version (and `postgresql-client-13` in the backend image with it).
+The sensor database runs PostgreSQL 16. Keep the backend image's client in step with the server major version:
+`pg_dump` refuses to dump a server newer than itself, so the image installs `postgresql-client-16`. On any future
+major-version upgrade, bump it in the `Dockerfile` and `DEFAULT_PG_BIN_DIR` in `utils/backup.py` together with the
+server.
 
 4. **`pg_hba.conf`**: allow the three roles from the Docker networks by password and reject everything else from
    there, `postgres` included. Find the file with `su_psql -tAc 'SHOW hba_file'` and keep a copy

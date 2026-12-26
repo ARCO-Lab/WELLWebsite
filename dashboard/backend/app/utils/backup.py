@@ -68,7 +68,7 @@ ANALYZE_LOCK_TIMEOUT = "30s"
 # pg_dump and pg_restore of the server's major version (13 on the VM), installed in the image from the PostgreSQL
 # apt repository (Dockerfile). A newer pg_dump writes archives that an older pg_restore can't read, so the
 # matching version is used when it is there, and whatever is on PATH otherwise (e.g. local development).
-DEFAULT_PG_BIN_DIR = "/usr/lib/postgresql/13/bin"
+DEFAULT_PG_BIN_DIR = "/usr/lib/postgresql/16/bin"
 
 # libpq settings that may come in a DATABASE_URL's query string, e.g. ?sslmode=require
 _QUERY_ENV = {"sslmode": "PGSSLMODE", "sslrootcert": "PGSSLROOTCERT", "connect_timeout": "PGCONNECT_TIMEOUT",
@@ -89,7 +89,7 @@ def pg_tool(name, env=None):
         return candidate
     found = shutil.which(name)
     if not found:
-        raise RuntimeError(f"{name} not found in {bin_dir} or on PATH (install postgresql-client-13)")
+        raise RuntimeError(f"{name} not found in {bin_dir} or on PATH (install postgresql-client-16)")
     return found
 
 
