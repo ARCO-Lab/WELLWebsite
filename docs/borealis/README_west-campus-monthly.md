@@ -57,12 +57,9 @@ in a spreadsheet.
 
 ### About the multiple Latitude / Longitude columns
 
-A reviewer noticed that each row has several Latitude and Longitude columns, spread out between the other
-variables. Here is why, and how to read them.
-
-Every instrument sits in a slightly different spot at the West Campus site, so every instrument carries its own
-coordinates. **Each Latitude / Longitude pair belongs to the group or sensor label immediately to its left.** In
-other words:
+Each row has several Latitude and Longitude columns, spread out between the other variables. Every instrument sits
+in a slightly different spot at the West Campus site, so every instrument carries its own coordinates. **Each
+Latitude / Longitude pair belongs to the group or sensor label immediately to its left:**
 
 - The Latitude / Longitude right after `Group` = `Weather` are the **weather station's** coordinates.
 - The Latitude / Longitude right after `Group` = `Quality` are the **water quality sonde's** coordinates.
@@ -73,17 +70,13 @@ So if you see coordinates part way across a row, look left to the nearest `Group
 instrument they describe. The coordinates repeat on every row because every row carries the full set of
 instruments.
 
-[TODO: confirm the published site coordinates. The CSV embeds a latitude/longitude for each instrument. Please
-confirm these are the coordinates you want released, and set the dataset's geospatial metadata (the West Campus
-site location, or a bounding box covering all instruments) in the Borealis Metadata tab.]
-
 ## The variables
 
 Column headers for the variables are written as `Name: unit`, for example `Air Temperature: °C`.
 
 ### Weather station
 
-The weather station reports air and soil conditions. Confirmed variables:
+The weather station reports air and soil conditions:
 
 | Variable | Unit | What it is |
 |---|---|---|
@@ -91,9 +84,7 @@ The weather station reports air and soil conditions. Confirmed variables:
 | Relative Humidity | % | Relative humidity of the air. |
 | Soil Temperature | °C | Temperature of a probe in the soil. |
 
-[TODO: confirm the full list of weather station channels. The station may also report other channels (for example
-rainfall, wind, or solar radiation) under the station vendor's own names and units. List the make and model of the
-weather station, and confirm every channel and unit you want described here.]
+The column headers in each monthly file are the authoritative list of channels and units for that month.
 
 ### Water quality sonde
 
@@ -110,8 +101,6 @@ properties at once and reports them together on each reading. The West Campus so
 | ODOSat | % | Dissolved oxygen as a percentage of saturation. |
 | Turbidity | NTU | Water cloudiness (nephelometric turbidity units). |
 | TSS | mg/L | Total suspended solids. |
-
-[TODO: fill in the exact make and model of the water quality sonde.]
 
 ### Water level loggers (Logger 1 to Logger 5)
 
@@ -145,7 +134,5 @@ instrument does not measure are also left blank in that instrument's section.
 
 ## Credit and contact
 
-Please cite this dataset if you use it. The suggested citation is shown on the dataset's Borealis page.
-
-[TODO: list the dataset authors and their ORCID iDs. Include the people responsible for data collection, data
-processing, and analysis.]
+Please cite this dataset if you use it. The suggested citation, including the dataset's authors, is shown on the
+dataset's Borealis page.
