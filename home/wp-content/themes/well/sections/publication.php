@@ -16,7 +16,7 @@ $well_paper_doi = 'https://doi.org/10.12789/geocanj.2026.53.238';
     <div class="row">
       <div class="col-md-10 col-lg-8 mx-auto text-center my-3">
         <h2>Read Our Publication</h2>
-        <p>The full story behind WELL &mdash; why we built an outdoor environmental lab right on campus, how students and researchers use it across geoscience, engineering and beyond, and what we have learned from teaching with it &mdash; is now published in <em>Geoscience Canada</em>. If you would like the background behind everything on this site, the paper is a good place to start.</p>
+        <p>The full story behind WELL is now published in <em>Geoscience Canada</em>: why we built an outdoor environmental lab right on campus, how students and researchers use it across geoscience and engineering, and what we have learned from teaching with it. If you would like the background behind everything on this site, check out our publication for more details!</p>
         <p class="mt-4">
           <a class="btn btn-primary btn-lg text-center" style="background-color: #fdbf57; color: black; border-color: #FDBF57;" href="<?php echo esc_url( $well_paper_url ); ?>" target="_blank" rel="noopener noreferrer">Read the paper</a>
         </p>
