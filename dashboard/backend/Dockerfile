@@ -11,13 +11,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# pg_dump and pg_restore for the nightly database backup (scripts/backup_db.py), in the server's major version (13
-# on the VM): Debian's own client is newer, and a newer pg_dump writes archives that pg_restore 13 can't read. They
-# come from the PostgreSQL project's apt repository and live in /usr/lib/postgresql/13/bin. Change the version
-# here, and DEFAULT_PG_BIN_DIR in utils/backup.py, when the server is upgraded.
+# pg_dump and pg_restore for the nightly database backup (scripts/backup_db.py), in the server's major version (16
+# on the VM): the client major version must match the server, because pg_dump refuses to dump a server newer than
+# itself, and a newer pg_dump writes archives an older pg_restore can't read. They come from the PostgreSQL
+# project's apt repository and live in /usr/lib/postgresql/16/bin. Change the version here, and DEFAULT_PG_BIN_DIR
+# in utils/backup.py, when the server is upgraded.
 # The repository's signing key is checked against its SHA-256 (it is the key with fingerprint
 # B97B 0AFC AA1A 47F0 44F2 44A0 7FCC 7D46 ACCC 4CF8), so the build stops if the download isn't that key.
-# PostgreSQL 13 is past end of life: if its client ever leaves this repository, switch to the archive,
+# If this client major version ever leaves the repository (after its end of life), switch to the archive,
 # https://apt-archive.postgresql.org/pub/repos/apt with the suite trixie-pgdg-archive.
 RUN install -d /usr/share/postgresql-common/pgdg \
     && curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
@@ -27,9 +28,9 @@ RUN install -d /usr/share/postgresql-common/pgdg \
     && . /etc/os-release \
     && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" \
        > /etc/apt/sources.list.d/pgdg.list \
-    && apt-get update && apt-get install -y --no-install-recommends postgresql-client-13 \
+    && apt-get update && apt-get install -y --no-install-recommends postgresql-client-16 \
     && rm -rf /var/lib/apt/lists/* \
-    && /usr/lib/postgresql/13/bin/pg_dump --version
+    && /usr/lib/postgresql/16/bin/pg_dump --version
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

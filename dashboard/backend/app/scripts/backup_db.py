@@ -41,7 +41,7 @@
 #                           isn't enough, retention runs first (unless --no-prune) and the space is checked again.
 #                           Before that, any restore drill database a drill left behind (welldb_restore_check*, a full
 #                           copy of the database) is dropped; a failure to do so is a WARNING: line.
-#   PG_BIN_DIR              where pg_dump and pg_restore are (default /usr/lib/postgresql/13/bin, else PATH)
+#   PG_BIN_DIR              where pg_dump and pg_restore are (default /usr/lib/postgresql/16/bin, else PATH)
 #
 # Dumps are named welldb-YYYYmmdd-HHMM.dump (Toronto time). Only files with that name are ever deleted. A dump is
 # written as .welldb-*.partial and renamed once it is complete and checked, so a failed run leaves no file that
